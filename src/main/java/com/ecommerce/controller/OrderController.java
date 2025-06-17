@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
-@RequestMapping("api/v1//orders")
+@RequestMapping("api/v1/orders")
 @Tag(name = "Order API", description = "Operations related to customer orders")
 
 public class OrderController {

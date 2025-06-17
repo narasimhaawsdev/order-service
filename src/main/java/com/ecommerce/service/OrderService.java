@@ -28,7 +28,10 @@ public class OrderService {
         OrderEvent event = new OrderEvent(order.getId(), order.getProductId(), order.getQuantity());
         rabbitTemplate.convertAndSend("order.placed", event);
         Message messageBytes = rabbitTemplate.receive("order.stock.check");
-
+        if (messageBytes == null) {
+            order.setStatus("FAILED"); // or any default behavior
+            return repository.save(order);
+        }
         String body = new String(messageBytes.getBody());
         boolean stockAvailable = Boolean.parseBoolean(body);
         if (stockAvailable)
